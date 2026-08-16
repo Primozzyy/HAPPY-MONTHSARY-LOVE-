@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Monthsary 🌼</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky-top: #f4ecfb;
+    --sky-mid: #ddc4f2;
+    --sky-lav: #b98eea;
+    --sun-glow: #ecd8ff;
+    --grass-dark: #6e5a95;
+    --grass-mid: #8a76ae;
+    --grass-light: #ac9bc9;
+    --daisy-petal: #ffffff;
+    --daisy-petal-shadow: #ece0f7;
+    --daisy-center: #f6c453;
+    --daisy-center-deep: #e8a838;
+    --accent-pink: #c090e8;
+    --accent-pink-deep: #9a5fd1;
+    --ink: #4a3b5c;
+    --ink-soft: #83729c;
+    --paper: #fffbf7;
+    --paper-edge: #ece0f7;
+    --shadow-soft: rgba(74,59,92,0.22);
+    --ribbon: #b47bde;
+    --ribbon-deep: #8c4fc4;
+    --box: #dcbdf2;
+    --box-deep: #b98eea;
+    --font-script: 'Dancing Script', cursive;
+    --font-body: 'Lora', serif;
+    --font-ui: 'Quicksand', sans-serif;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html,body{
+    height:100%;
+    overflow-x:hidden;
+    background: var(--sky-top);
+    font-family: var(--font-ui);
+    color: var(--ink);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+
+  .scene{
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 640px;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 45%, var(--sky-lav) 78%, var(--grass-light) 78%, var(--grass-mid) 100%);
+  }
+
+  /* ---------- sky atmosphere ---------- */
+  .sun-glow{
+    position:absolute;
+    top: -12%;
+    left: 50%;
+    width: 620px;
+    height: 620px;
+    transform: translateX(-50%);
+    background: radial-gradient(circle, var(--sun-glow) 0%, rgba(255,243,196,0.35) 40%, rgba(255,243,196,0) 70%);
+    filter: blur(2px);
+    pointer-events: none;
+  }
+
+  .bokeh{
+    position:absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.9), rgba(255,255,255,0));
+    opacity: 0.55;
+    pointer-events: none;
+    animation: drift linear infinite;
+  }
+
+  @keyframes drift{
+    0%   { transform: translateY(0) translateX(0); opacity: 0; }
+    10%  { opacity: 0.6; }
+    90%  { opacity: 0.5; }
+    100% { transform: translateY(-140px) translateX(30px); opacity: 0; }
+  }
+
+  .star{
+    position:absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 0%, rgba(255,255,255,0.6) 45%, rgba(255,255,255,0) 75%);
+    pointer-events:none;
+    animation: twinkle ease-in-out infinite;
+  }
+
+  @keyframes twinkle{
+    0%,100%{ opacity: 0.25; transform: scale(0.75); }
+    50%{ opacity: 1; transform: scale(1.2); }
+  }
+
+  .star-sparkle{
+    position:absolute;
+    pointer-events:none;
+    animation: twinkle ease-in-out infinite;
+    color: #fff;
+  }
+  .star-sparkle svg{ display:block; filter: drop-shadow(0 0 4px rgba(255,255,255,0.8)); }
+
+  .cloud{
+    position:absolute;
+    pointer-events:none;
+    opacity:0.85;
+    animation: floatCloud 60s linear infinite;
+  }
+  .cloud svg{ width:100%; height:100%; display:block; filter: drop-shadow(0 6px 10px rgba(200,180,210,0.25)); }
+
+  @keyframes floatCloud{
+    from{ transform: translateX(-8vw); }
+    to{ transform: translateX(8vw); }
+  }
+
+  /* ---------- daisy field ---------- */
+  .field{
+    position:absolute;
+    left:0; right:0; bottom:0;
+    height: 46%;
+    pointer-events:none;
+  }
+
+  .stem-blades{
+    position:absolute; left:0; right:0; bottom:0; top:0;
+  }
+
+  .daisy{
+    position:absolute;
+    transform-origin: bottom center;
+    animation: sway ease-in-out infinite;
+  }
+
+  @keyframes sway{
+    0%,100%{ transform: rotate(var(--tilt,0deg)); }
+    50%{ transform: rotate(calc(var(--tilt,0deg) + 3deg)); }
+  }
+
+  .daisy svg{ display:block; overflow:visible; }
+
+  /* ---------- gift box ---------- */
+  .gift-wrap{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform: translate(-50%,-50%);
+    z-index: 5;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .gift-wrap:focus-visible .gift-svg{
+    outline: 3px solid var(--accent-pink-deep);
+    outline-offset: 6px;
+    border-radius: 12px;
+  }
+
+  .gift-hint{
+    position:absolute;
+    left:50%;
+    top:-42px;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    text-align:center;
+    font-family: var(--font-script);
+    font-size: 1.5rem;
+    color: var(--ink);
+    animation: bob 2.4s ease-in-out infinite;
+    text-shadow: 0 2px 10px rgba(255,255,255,0.8);
+  }
+
+  @keyframes bob{
+    0%,100%{ transform: translateY(0); }
+    50%{ transform: translateY(-6px); }
+  }
+
+  .gift-svg{
+    width: 168px;
+    height: auto;
+    filter: drop-shadow(0 18px 22px rgba(190,120,150,0.35));
+    animation: idleFloat 3.2s ease-in-out infinite;
+  }
+
+  @keyframes idleFloat{
+    0%,100%{ transform: translateY(0) scale(1); }
+    50%{ transform: translateY(-5px) scale(1.01); }
+  }
+
+  .gift-wrap.opening .gift-svg{ animation: none; }
+
+  .lid{
+    transform-origin: 50% 100%;
+    transition: transform 0.7s cubic-bezier(.34,1.56,.64,1), opacity 0.5s ease 0.4s;
+  }
+  .gift-wrap.opening .lid{
+    transform: translateY(-70px) rotate(-24deg) translateX(-14px);
+    opacity: 0;
+  }
+
+  .ribbon-v, .ribbon-h, .bow{
+    transition: opacity 0.35s ease, transform 0.5s ease;
+  }
+  .gift-wrap.opening .ribbon-v,
+  .gift-wrap.opening .bow{
+    opacity: 0;
+    transform: translateY(-24px) scale(0.8);
+  }
+
+  .glow-burst{
+    position:absolute;
+    left:50%; top:38%;
+    width: 10px; height: 10px;
+    transform: translate(-50%,-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff8e6 0%, rgba(255,248,230,0) 70%);
+    opacity:0;
+    pointer-events:none;
+  }
+  .gift-wrap.opening .glow-burst{
+    animation: burst 0.9s ease-out forwards;
+  }
+  @keyframes burst{
+    0%{ opacity:0; width:10px; height:10px; }
+    35%{ opacity: 0.95; }
+    100%{ opacity:0; width: 420px; height: 420px; }
+  }
+
+  /* floating petals/hearts on open */
+  .petal-particle{
+    position:absolute;
+    left:50%;
+    top:40%;
+    pointer-events:none;
+    opacity:0.95;
+    animation: petalUp 1.6s ease-out forwards;
+  }
+  @keyframes petalUp{
+    0%{ transform: translate(-50%,-50%) translateY(0) rotate(0deg); opacity: 0.95; }
+    100%{ transform: translate(-50%,-50%) translateY(var(--rise,-220px)) translateX(var(--drift,0px)) rotate(var(--spin,220deg)); opacity: 0; }
+  }
+
+  /* ---------- love error dialog ---------- */
+  .love-error-overlay{
+    position: fixed;
+    inset: 0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: rgba(74,59,92,0.35);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+    z-index: 60;
+    padding: 20px;
+  }
+  .love-error-overlay.visible{ opacity: 1; visibility: visible; }
+
+  .love-error-box{
+    width: min(360px, 90vw);
+    background: var(--paper);
+    border-radius: 14px;
+    box-shadow: 0 24px 50px rgba(74,59,92,0.35);
+    overflow: hidden;
+    transform: scale(0.75) translateY(20px);
+    transition: transform 0.4s cubic-bezier(.34,1.56,.64,1);
+  }
+  .love-error-overlay.visible .love-error-box{ transform: scale(1) translateY(0); }
+
+  .love-error-titlebar{
+    display:flex;
+    align-items:center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: linear-gradient(90deg, var(--ribbon-deep), var(--accent-pink));
+    color: #fff;
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .love-error-body{
+    padding: 26px 24px 22px;
+    text-align:center;
+  }
+
+  .love-error-icon{
+    font-size: 2.1rem;
+    margin-bottom: 6px;
+    animation: bob 2s ease-in-out infinite;
+  }
+
+  .love-error-question{
+    font-family: var(--font-script);
+    font-size: 1.7rem;
+    color: var(--ribbon-deep);
+    margin-bottom: 2px;
+  }
+
+  .love-error-sub{
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+  }
+
+  .love-error-buttons{
+    display:flex;
+    gap: 12px;
+    justify-content:center;
+  }
+
+  .love-btn{
+    font-family: var(--font-ui);
+    font-weight: 700;
+    font-size: 0.92rem;
+    padding: 10px 26px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--accent-pink), var(--ribbon-deep));
+    color: #fff;
+    box-shadow: 0 8px 18px rgba(140,79,196,0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .love-btn:hover{ transform: translateY(-2px) scale(1.04); box-shadow: 0 10px 22px rgba(140,79,196,0.45); }
+  .love-btn:focus-visible{ outline: 2px solid var(--ribbon-deep); outline-offset: 3px; }
+
+  /* ---------- letter overlay ---------- */
+  .letter-overlay{
+    position: fixed;
+    inset: 0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 5vh 4vw;
+    background: radial-gradient(circle at 50% 40%, rgba(253,238,244,0.96), rgba(227,214,242,0.97));
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease;
+    z-index: 50;
+  }
+  .letter-overlay.visible{
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .letter-paper{
+    position: relative;
+    width: min(640px, 92vw);
+    max-height: 84vh;
+    background:
+      radial-gradient(circle at 10% 10%, rgba(255,255,255,0.6), transparent 40%),
+      var(--paper);
+    border-radius: 6px;
+    box-shadow: 0 30px 60px var(--shadow-soft), 0 4px 14px rgba(91,75,90,0.12);
+    overflow: hidden;
+    transform: scale(0.7) translateY(40px);
+    opacity: 0;
+    transition: transform 0.6s cubic-bezier(.2,.9,.3,1.2), opacity 0.5s ease;
+    display:flex;
+    flex-direction: column;
+    border: 1px solid var(--paper-edge);
+  }
+  .letter-overlay.visible .letter-paper{
+    transform: scale(1) translateY(0);
+    opacity: 1;
+    transition-delay: 0.15s;
+  }
+
+  .letter-ribbon-top{
+    height: 10px;
+    background: linear-gradient(90deg, var(--accent-pink), var(--ribbon-deep));
+  }
+
+  .letter-inner{
+    padding: 38px 42px 30px;
+    overflow-y: auto;
+  }
+
+  .letter-inner::-webkit-scrollbar{ width: 8px; }
+  .letter-inner::-webkit-scrollbar-thumb{ background: var(--accent-pink); border-radius: 10px; }
+  .letter-inner::-webkit-scrollbar-track{ background: transparent; }
+
+  .letter-heading{
+    font-family: var(--font-script);
+    font-size: 2.6rem;
+    color: var(--ribbon-deep);
+    text-align:center;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .letter-subheading{
+    text-align:center;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 22px;
+  }
+
+  .letter-divider{
+    width: 60px;
+    height: 2px;
+    margin: 0 auto 24px;
+    background: var(--accent-pink);
+    border-radius: 2px;
+    position: relative;
+  }
+  .letter-divider::before{
+    content: "❀";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    background: var(--paper);
+    color: var(--daisy-center-deep);
+    padding: 0 8px;
+    font-size: 0.9rem;
+  }
+
+  .letter-body p{
+    font-family: var(--font-body);
+    font-size: 1.02rem;
+    line-height: 1.85;
+    color: var(--ink);
+    margin-bottom: 20px;
+    text-align: justify;
+  }
+  .letter-body p:empty{ display:none; }
+  .typing-cursor{
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    background: var(--ribbon-deep);
+    margin-left: 2px;
+    vertical-align: -0.15em;
+    animation: cursorBlink 0.85s step-end infinite;
+  }
+  @keyframes cursorBlink{
+    0%,100%{ opacity: 1; }
+    50%{ opacity: 0; }
+  }
+  .letter-skip-hint{
+    text-align:center;
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    opacity: 0.8;
+  }
+  .letter-body p:first-letter{
+    font-family: var(--font-script);
+    font-size: 1.9rem;
+    color: var(--ribbon-deep);
+    padding-right: 2px;
+  }
+
+  .letter-signoff{
+    font-family: var(--font-script);
+    font-size: 1.7rem;
+    color: var(--ribbon-deep);
+    text-align: right;
+    margin-top: 8px;
+  }
+
+  .close-letter{
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(91,75,90,0.2);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition: transform 0.2s ease, background 0.2s ease;
+    z-index: 2;
+  }
+  .close-letter:hover{ transform: rotate(90deg) scale(1.05); background: var(--accent-pink); color: #fff; }
+  .close-letter:focus-visible{ outline: 2px solid var(--ribbon-deep); outline-offset: 3px; }
+
+  @media (max-width: 520px){
+    .gift-svg{ width: 132px; }
+    .letter-heading{ font-size: 2.1rem; }
+    .letter-inner{ padding: 30px 24px 24px; }
+    .letter-body p{ font-size: 0.96rem; text-align:left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scene" id="scene">
+  <div class="sun-glow"></div>
+
+  <!-- clouds -->
+  <div class="cloud" style="top:8%; left:6%; width:140px; height:60px; animation-duration:70s;">
+    <svg viewBox="0 0 200 90" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="60" cy="55" rx="55" ry="28" fill="#ffffff" opacity="0.9"/>
+      <ellipse cx="110" cy="40" rx="45" ry="32" fill="#ffffff" opacity="0.9"/>
+      <ellipse cx="150" cy="58" rx="40" ry="24" fill="#ffffff" opacity="0.9"/>
+    </svg>
+  </div>
+  <div class="cloud" style="top:16%; right:8%; width:110px; height:48px; animation-duration:85s; animation-direction:reverse;">
+    <svg viewBox="0 0 200 90" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="60" cy="55" rx="50" ry="24" fill="#ffffff" opacity="0.85"/>
+      <ellipse cx="115" cy="42" rx="40" ry="28" fill="#ffffff" opacity="0.85"/>
+    </svg>
+  </div>
+  <div class="cloud" style="top:5%; left:42%; width:90px; height:40px; animation-duration:95s;">
+    <svg viewBox="0 0 200 90" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="70" cy="55" rx="50" ry="24" fill="#ffffff" opacity="0.75"/>
+      <ellipse cx="120" cy="45" rx="35" ry="24" fill="#ffffff" opacity="0.75"/>
+    </svg>
+  </div>
+
+  <div id="bokeh-layer"></div>
+  <div id="stars-layer"></div>
+
+  <div class="field" id="field"></div>
+
+  <div class="gift-wrap" id="giftWrap" role="button" tabindex="0" aria-label="Open your monthsary gift box">
+    <div class="gift-hint" id="giftHint">tap to open your gift</div>
+    <div class="glow-burst"></div>
+    <svg class="gift-svg" viewBox="0 0 200 190" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="100" cy="178" rx="72" ry="10" fill="#c98ba1" opacity="0.25"/>
+      <rect x="34" y="86" width="132" height="90" rx="6" fill="var(--box)"/>
+      <rect x="34" y="86" width="132" height="90" rx="6" fill="url(#boxShade)"/>
+      <rect x="34" y="86" width="132" height="14" fill="var(--box-deep)" opacity="0.35"/>
+      <rect x="90" y="86" width="20" height="90" fill="var(--ribbon)" class="ribbon-v"/>
+      <g class="lid">
+        <rect x="26" y="62" width="148" height="30" rx="8" fill="var(--box-deep)"/>
+        <rect x="26" y="62" width="148" height="30" rx="8" fill="url(#lidShade)"/>
+        <rect x="90" y="62" width="20" height="30" fill="var(--ribbon-deep)"/>
+        <g class="bow">
+          <path d="M100 66 C 78 40, 40 46, 52 68 C 60 82, 90 74, 100 66 Z" fill="var(--ribbon)"/>
+          <path d="M100 66 C 122 40, 160 46, 148 68 C 140 82, 110 74, 100 66 Z" fill="var(--ribbon)"/>
+          <circle cx="100" cy="67" r="9" fill="var(--ribbon-deep)"/>
+        </g>
+      </g>
+      <defs>
+        <linearGradient id="boxShade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff" stop-opacity="0.25"/>
+          <stop offset="1" stop-color="#000000" stop-opacity="0.05"/>
+        </linearGradient>
+        <linearGradient id="lidShade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff" stop-opacity="0.3"/>
+          <stop offset="1" stop-color="#000000" stop-opacity="0.08"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+</div>
+
+<div class="love-error-overlay" id="loveErrorOverlay">
+  <div class="love-error-box" role="dialog" aria-modal="true" aria-label="A question">
+    <div class="love-error-titlebar">⚠ Notice</div>
+    <div class="love-error-body">
+      <div class="love-error-icon">💌</div>
+      <div class="love-error-question">Do you love me?</div>
+      <div class="love-error-sub">Yes or Yes?</div>
+      <div class="love-error-buttons">
+        <button class="love-btn" id="loveYes1">Yes</button>
+        <button class="love-btn" id="loveYes2">Yes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="letter-overlay" id="letterOverlay">
+  <div class="letter-paper" role="dialog" aria-modal="true" aria-label="Monthsary letter">
+    <button class="close-letter" id="closeLetter" aria-label="Close letter">✕</button>
+    <div class="letter-ribbon-top"></div>
+    <div class="letter-inner">
+      <div class="letter-heading">Happy 3rd Monthsary</div>
+      <div class="letter-subheading">a little field of daisies, and everything I've been meaning to say</div>
+      <div class="letter-divider"></div>
+
+      <div class="letter-body" id="letterBody"></div>
+      <div class="letter-skip-hint" id="skipHint">tap the letter to reveal it instantly</div>
+
+      <div class="letter-signoff">Yours, always and every month after this one 🌼</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  // ---------------- Daisy field generation ----------------
+  const field = document.getElementById('field');
+  const fieldWidth = 100; // percent-based positioning
+
+  function daisySVG(size, petalColor, centerColor, opacity){
+    return `
+      <svg width="${size}" height="${size*1.6}" viewBox="0 0 40 64" style="opacity:${opacity}">
+        <line x1="20" y1="30" x2="20" y2="64" stroke="#6f9a5c" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M20 46 C 10 44, 6 52, 12 56" stroke="#6f9a5c" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <g transform="translate(20,20)">
+          ${Array.from({length:8}).map((_,i)=>{
+            const angle = i * 45;
+            return `<ellipse cx="0" cy="-11" rx="4.2" ry="9.5" fill="${petalColor}" transform="rotate(${angle})" opacity="0.98"/>`;
+          }).join('')}
+          <circle r="6.2" fill="${centerColor}"/>
+          <circle r="6.2" fill="url(#centerShade)"/>
+        </g>
+        <defs>
+          <radialGradient id="centerShade" cx="35%" cy="30%">
+            <stop offset="0%" stop-color="#fff6d9" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#e8a838" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+      </svg>`;
+  }
+
+  // Back (smaller, blurred, muted) layer for depth
+  const purplePalette = ['#c9a0f5', '#b483e8', '#d9bdf5', '#a86fd9', '#cfa8ee'];
+  const backCount = 26;
+  for(let i=0;i<backCount;i++){
+    const left = Math.random()*100;
+    const bottom = 4 + Math.random()*20;
+    const size = 20 + Math.random()*10;
+    const tilt = (Math.random()*10 - 5).toFixed(1);
+    const dur = (2.6 + Math.random()*1.6).toFixed(2);
+    const delay = (Math.random()*2).toFixed(2);
+    const el = document.createElement('div');
+    el.className = 'daisy';
+    el.style.left = left+'%';
+    el.style.bottom = bottom+'%';
+    el.style.setProperty('--tilt', tilt+'deg');
+    el.style.animationDuration = dur+'s';
+    el.style.animationDelay = delay+'s';
+    el.style.filter = 'blur(1.2px)';
+    el.style.zIndex = 1;
+    const petalC = purplePalette[Math.floor(Math.random()*purplePalette.length)];
+    el.innerHTML = daisySVG(size, petalC, '#e8a838', 0.75);
+    field.appendChild(el);
+  }
+
+  // Front (larger, crisp) layer
+  const frontCount = 34;
+  for(let i=0;i<frontCount;i++){
+    const left = Math.random()*100;
+    const bottom = Math.random()*30;
+    const size = 30 + Math.random()*20;
+    const tilt = (Math.random()*10 - 5).toFixed(1);
+    const dur = (2.2 + Math.random()*1.8).toFixed(2);
+    const delay = (Math.random()*2).toFixed(2);
+    const el = document.createElement('div');
+    el.className = 'daisy';
+    el.style.left = left+'%';
+    el.style.bottom = bottom+'%';
+    el.style.setProperty('--tilt', tilt+'deg');
+    el.style.animationDuration = dur+'s';
+    el.style.animationDelay = delay+'s';
+    el.style.zIndex = 3;
+    const petalC2 = purplePalette[Math.floor(Math.random()*purplePalette.length)];
+    el.innerHTML = daisySVG(size, petalC2, '#f6c453', 1);
+    field.appendChild(el);
+  }
+
+  // ---------------- Bokeh atmosphere ----------------
+  const bokehLayer = document.getElementById('bokeh-layer');
+  for(let i=0;i<16;i++){
+    const b = document.createElement('div');
+    b.className = 'bokeh';
+    const size = 4 + Math.random()*8;
+    b.style.width = size+'px';
+    b.style.height = size+'px';
+    b.style.left = (Math.random()*100)+'%';
+    b.style.top = (40 + Math.random()*40)+'%';
+    b.style.animationDuration = (8 + Math.random()*10)+'s';
+    b.style.animationDelay = (Math.random()*10)+'s';
+    bokehLayer.appendChild(b);
+  }
+
+  // ---------------- Starfield (outer space) ----------------
+  const starsLayer = document.getElementById('stars-layer');
+  const starCount = 140;
+  for(let i=0;i<starCount;i++){
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = 1 + Math.random()*2.4;
+    s.style.width = size+'px';
+    s.style.height = size+'px';
+    s.style.left = (Math.random()*100)+'%';
+    s.style.top = (Math.random()*78)+'%';
+    s.style.animationDuration = (1.6 + Math.random()*3.2)+'s';
+    s.style.animationDelay = (Math.random()*4)+'s';
+    starsLayer.appendChild(s);
+  }
+  // a few bigger four-point sparkle stars for extra magic
+  const sparkleCount = 14;
+  for(let i=0;i<sparkleCount;i++){
+    const sp = document.createElement('div');
+    sp.className = 'star-sparkle';
+    const size = 10 + Math.random()*10;
+    sp.style.width = size+'px';
+    sp.style.height = size+'px';
+    sp.style.left = (Math.random()*100)+'%';
+    sp.style.top = (Math.random()*70)+'%';
+    sp.style.animationDuration = (2 + Math.random()*3)+'s';
+    sp.style.animationDelay = (Math.random()*4)+'s';
+    sp.innerHTML = `<svg viewBox="0 0 20 20" width="100%" height="100%"><path d="M10 0 C 10.8 7, 13 9.2, 20 10 C 13 10.8, 10.8 13, 10 20 C 9.2 13, 7 10.8, 0 10 C 7 9.2, 9.2 7, 10 0 Z" fill="currentColor"/></svg>`;
+    starsLayer.appendChild(sp);
+  }
+
+  // ---------------- Gift box interaction ----------------
+  const giftWrap = document.getElementById('giftWrap');
+  const giftHint = document.getElementById('giftHint');
+  const overlay = document.getElementById('letterOverlay');
+  const closeBtn = document.getElementById('closeLetter');
+  const loveErrorOverlay = document.getElementById('loveErrorOverlay');
+  const loveYes1 = document.getElementById('loveYes1');
+  const loveYes2 = document.getElementById('loveYes2');
+  let opened = false;
+  let answered = false;
+
+  function spawnPetals(){
+    const colors = ['#ffffff', '#f6c453', 'var(--accent-pink)'];
+    for(let i=0;i<18;i++){
+      const p = document.createElement('div');
+      p.className = 'petal-particle';
+      const size = 8 + Math.random()*10;
+      const isPetal = Math.random() > 0.35;
+      p.style.width = size+'px';
+      p.style.height = size+'px';
+      p.style.background = colors[Math.floor(Math.random()*colors.length)];
+      p.style.borderRadius = isPetal ? '50% 50% 50% 0' : '50%';
+      p.style.setProperty('--rise', (-160 - Math.random()*160)+'px');
+      p.style.setProperty('--drift', (Math.random()*160-80)+'px');
+      p.style.setProperty('--spin', (Math.random()*360)+'deg');
+      p.style.animationDelay = (Math.random()*0.3)+'s';
+      p.style.animationDuration = (1.2 + Math.random()*0.8)+'s';
+      giftWrap.appendChild(p);
+      setTimeout(()=>p.remove(), 2200);
+    }
+  }
+
+  function openGift(){
+    if(opened) return;
+    opened = true;
+    giftWrap.classList.add('opening');
+    giftHint.style.opacity = '0';
+    spawnPetals();
+    setTimeout(()=>{
+      overlay.classList.add('visible');
+      typeLetter();
+    }, 550);
+  }
+
+  function showLoveDialog(){
+    loveErrorOverlay.classList.add('visible');
+  }
+
+  function answerYes(){
+    if(answered) return;
+    answered = true;
+    loveErrorOverlay.classList.remove('visible');
+    setTimeout(openGift, 250);
+  }
+
+  function handleGiftActivate(){
+    if(opened) return;
+    if(!answered){ showLoveDialog(); return; }
+    openGift();
+  }
+
+  function closeLetter(){
+    overlay.classList.remove('visible');
+  }
+
+  giftWrap.addEventListener('click', handleGiftActivate);
+  giftWrap.addEventListener('keydown', (e)=>{
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); handleGiftActivate(); }
+  });
+  loveYes1.addEventListener('click', answerYes);
+  loveYes2.addEventListener('click', answerYes);
+  closeBtn.addEventListener('click', closeLetter);
+  overlay.addEventListener('click', (e)=>{ if(e.target === overlay) closeLetter(); });
+  document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeLetter(); });
+
+  // ---------------- Letter content ----------------
+  const paragraphs = [
+    "Three months ago I did not know that a person could become someone's whole sense of safety in such a short stretch of time, and yet here I am, three months in, still a little amazed by how naturally it happened. I want to start this letter with the plainest truth I have, which is that I love you, deeply and without hesitation, in a way that has only grown steadier the longer I have known you. In the beginning I was still learning the shape of you, the small things that make you laugh, the things that quietly worry you, the way your voice changes when you are tired versus when you are simply thinking. Somewhere in these first three months, learning you stopped feeling like effort and started feeling like something I just get to do, a little more each day. I remember exactly how nervous I was in the early weeks, wanting so badly to get this right, to be someone worth your time and your trust, and I hope that by now you can feel how seriously I have taken that. I am not writing this to impress you with pretty sentences, I am writing it because you deserve to have it written down plainly, in ink instead of just in the quiet of my own head: I love you, I am proud to be yours, and these three months have only made that more certain, not less. There is a difference between liking the idea of someone and actually choosing them on the ordinary days, the tired ones, the busy ones, the ones with nothing special happening at all, and I want you to know I choose you on every single one of those days without needing convincing. I think about how far we have come from those first nervous conversations to now, when a quiet night together feels like enough, when I do not need anything grand to feel completely content, only you. Three months is still early, I know that, and I do not say any of this to rush what is still unfolding, only to tell you honestly where I already stand. So before anything else in this letter, I wanted you to have this first, clearly and without hedging: I love you, and I am not afraid to say so.",
+
+    "One of the things I want you to always know, without ever having to guess or ask, is that I care about you completely, in the ordinary moments as much as the big ones. I care whether you have eaten, whether you slept enough, whether the thing that was weighing on you today actually got a little lighter by the time we talked. I care about the version of you that shows up tired and unfiltered just as much as the version that shows up glowing and confident, because both of them are equally yours and equally worth my attention. I want to be someone who helps, not someone who adds one more thing to your list of things to manage, and I hope these three months have shown you that I mean that in practice and not just in words. When something is hard for you, I want to be the person who makes it a little easier, whether that means listening without trying to fix it, or actually fixing the thing if fixing is what you need, or simply sitting beside you while you work through it in your own time. I notice the small signs now, when you go quiet in a certain way, when your energy shifts, when you need space versus when you need me closer, and I am trying every day to read those signs a little better so I can show up the right way instead of just any way. Caring for you is not a task I perform, it is something that happens automatically now, the way I think of you in the middle of an ordinary afternoon for no particular reason at all. I want to help carry things for you, the heavy days, the stressful weeks, the moments when you feel like you have to hold everything together by yourself, because you do not have to hold it by yourself anymore, not with me here. I hope you have felt that support even in the small, unspoken ways, the check-ins that were not really about anything, the effort to remember details you only mentioned once, the willingness to rearrange my own day when you needed me to. Caring about someone this much, this early, could feel like a risk, but it has never once felt that way with you, it has only ever felt like the most obvious thing in the world to do.",
+
+    "I also want this letter to say clearly what I do not always say out loud enough, which is that I want you to feel completely safe with me, in every sense of that word. Safe to tell me the truth, even the messy or complicated parts of it, without worrying that I will think less of you for it. Safe to be upset, or tired, or not okay, without needing to perform being fine just to make things easier for me. Safe physically, too, wherever we are, whatever we are doing, because making sure you are safe is not a passing thought for me, it is something I actively think about, quietly and constantly, in the background of everything. I want to be the kind of person you can lean on when things feel uncertain, someone whose presence makes a hard day feel more survivable rather than more complicated. I want you to know that my care for you does not disappear when things get difficult, it actually gets steadier, because that is exactly when it matters most. If you are ever anxious, or scared, or unsure of where you stand with me, I want you to be able to ask me plainly and get a plain, honest answer back, because I never want you guessing about how much you matter to me. You matter enormously. That is not an exaggeration for the sake of this letter, it is simply the truth of these three months. I want to be someone you can trust completely, not just with the good things but with the hard ones too, someone who stays calm when you need calm and present when you need presence. Comfort, to me, is not only about the big reassurances, it is about the small consistent ones, checking that you got home safely, noticing when you seem off before you even say anything, making sure you never feel like you are navigating something difficult entirely alone. I take that responsibility seriously, not as a burden but as something I actually want, because your safety and your peace of mind matter to me as much as my own.",
+
+    "I want to give you assurance too, plainly and without vagueness, because I think reassurance means the most when it is specific rather than general. I am not going anywhere. I am not here for the easy weeks only and absent for the hard ones. I am here consistently, on the good days and the difficult ones, on the days you feel your best and the days you feel like you are barely holding together. If you are ever unsure how I feel, the answer is simple: I love you, I am invested in this, and three months in, I am more certain of that than I was on day one, not less. I know new relationships can carry a quiet undercurrent of uncertainty, wondering if the other person feels the same weight of things, and I never want you carrying that uncertainty about me. So let this be one more place where it is written plainly: you are safe with me, you are cared for by me, and you are deeply loved by me, today and, as far as I am concerned, for a long time after today. I want to be dependable in the way that matters most, not perfect, because I will get things wrong sometimes, but steady, present, and honest even when I do. When I say I am here for you, I mean it in the practical sense too, available when you need to talk, willing to help when you need help, patient when you need patience, and gentle when you need gentleness instead of solutions. I do not want you to have to ask twice for reassurance, so I am choosing to give it freely now, without waiting to be asked: you matter to me, this matters to me, and I take both seriously. Three months has been enough time for me to know that this is not something I am taking lightly, and I wanted you to hear that clearly instead of having to infer it.",
+
+    "Underneath all of it, the caring, the helping, the comfort, the assurance, the wanting you safe, there is simply this: I love you, deeply and honestly, and that love has only become more grounded with time rather than less. It is in the ordinary details now, the way I think of you first thing without meaning to, the way an average day feels better simply because you are somewhere in it. It is in the quiet moments, not just the exciting ones, the comfortable silences, the easy conversations, the small routines that already feel like ours. I love the way you trust me with the parts of yourself that are not polished or perfect, and I hope I have shown you that those parts are safe with me too. I love that even after three months, I am still learning new things about you and genuinely enjoying every bit of that process. I love you in the practical ways as much as the romantic ones, wanting good things for you, wanting you protected, wanting you comfortable, wanting you to never doubt where you stand with me. This is not a passing feeling for me, it is something steady that I intend to keep choosing, deliberately, month after month, for as long as you will have me choosing it. I do not need grand gestures to prove that, I only need the chance to keep showing up, quietly and consistently, in all the ways that actually matter.",
+
+    "So happy third monthsary, my love. Thank you for three months of learning each other, of small comforts and honest conversations, of feeling safer with you than I expected to feel this early. Thank you for letting me care for you, and for trusting me to help carry things when they got heavy. Please know, without any doubt, that you are deeply loved, genuinely cared for, and always safe with me, today and every month after this one. I love you, completely and without hesitation, and I am endlessly grateful these three months brought us here."
+  ];
+
+  // ---------------- Typewriter reveal ----------------
+  const letterBody = document.getElementById('letterBody');
+  const skipHint = document.getElementById('skipHint');
+  let typingTimer = null;
+  let typingDone = false;
+
+  function buildParagraphSkeletons(){
+    letterBody.innerHTML = '';
+    return paragraphs.map(text=>{
+      const p = document.createElement('p');
+      letterBody.appendChild(p);
+      return { el: p, text };
+    });
+  }
+
+  function completeInstantly(paraNodes){
+    clearTimeout(typingTimer);
+    paraNodes.forEach(({el, text})=>{ el.textContent = text; });
+    typingDone = true;
+    skipHint.style.opacity = '0';
+  }
+
+  function typeLetter(){
+    const paraNodes = buildParagraphSkeletons();
+    typingDone = false;
+    skipHint.style.opacity = '0.8';
+
+    let pIndex = 0, cIndex = 0;
+    const speed = 32; // ms per character — slow, deliberate typewriter feel
+
+    function tick(){
+      if(pIndex >= paraNodes.length){
+        typingDone = true;
+        skipHint.style.opacity = '0';
+        return;
+      }
+      const { el, text } = paraNodes[pIndex];
+      cIndex++;
+      el.innerHTML = text.slice(0, cIndex).replace(/&/g,'&amp;').replace(/</g,'&lt;') + '<span class="typing-cursor"></span>';
+      if(cIndex >= text.length){
+        el.textContent = text;
+        pIndex++;
+        cIndex = 0;
+      }
+      typingTimer = setTimeout(tick, speed);
+    }
+    tick();
+
+    letterBody.onclick = ()=>{ if(!typingDone) completeInstantly(paraNodes); };
+    skipHint.onclick = ()=>{ if(!typingDone) completeInstantly(paraNodes); };
+  }
+})();
+</script>
+</body>
+</html>
